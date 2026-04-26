@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书爆款标题生成器</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        background: #f7f7f7;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 60px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff2e4d;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    input:focus {
+        border-color: #ff2e4d;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 15px;
+        padding: 14px;
+        background: #ff2e4d;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #e02643;
+    }
+
+    .results {
+        margin-top: 25px;
+    }
+
+    .title-item {
+        background: #fff5f7;
+        border-left: 4px solid #ff2e4d;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔥 小红书爆款标题生成器</h1>
+
+    <input id="topic" type="text" placeholder="输入你的主题，比如：减肥 / 护肤 / 副业 / 穿搭">
+
+    <button onclick="generateTitles()">生成标题</button>
+
+    <div class="results" id="results"></div>
+</div>
+
+<script>
+function generateTitles() {
+    const topic = document.getElementById("topic").value.trim();
+    const resultsDiv = document.getElementById("results");
+
+    if (!topic) {
+        alert("先输入一个主题呀！");
+        return;
+    }
+
+    const templates = [
+        `我后悔太晚知道这个${topic}方法！！真的绝了`,
+        `${topic}千万别这样做！90%的人都踩雷`,
+        `救命！这个${topic}也太香了吧😭`,
+        `普通人如何靠${topic}逆袭？我总结了3点`,
+        `看完这篇${topic}，少走3年弯路`,
+        `${topic}真实分享｜不吹不黑，全是干货`,
+        `别再乱搞${topic}了，这才是正确打开方式！`,
+        `我用这个${topic}方法，一个月改变太大了`,
+        `${topic}新手必看！从0到1完整攻略`,
+        `关于${topic}，这是我最后一次说清楚`
+    ];
+
+    // 打乱顺序
+    const shuffled = templates.sort(() => 0.5 - Math.random());
+
+    let html = "";
+    shuffled.slice(0, 10).forEach((title, index) => {
+        html += `<div class="title-item">${index + 1}. ${title}</div>`;
+    });
+
+    resultsDiv.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
